@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Challenge section</title>
+    <meta name="comp1800 template" content="My 1800 App-challenge">
+
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./src/styles/style.css">
+
+    <!-- Web Components for shared navbar and footer layout -->
+    <script type="module" src="/src/components/site-navbar.js"></script>
+    <!-- <script type="module" src="/src/components/site-footer.js"></script> -->
+</head>
+
+<body>
+
+    <site-navbar></site-navbar>
+    <div id="challenges-go-here"></div>
+
+    <template id="challengeCardTemplate">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2 class="card-title"></h2>
+                <i class="bi bi-check-circle text-danger fs-4 fav-btn" role="button" title="Mark as checked"></i>
+            </div>
+
+            <!-- <div class="card-info"> -->
+                <!-- <p class="owner-name"></p> -->
+                <!-- <p class="term"></p> -->
+                <!-- <p class="last-updated"></p> -->
+            <!-- </div> -->
+
+
+            <!-- Hidden info -->
+            <div class="card-details">
+                <p class="description"></p>
+                <p class="due-date"></p>
+                <!-- Days remaining gauge -->
+                <div class="gauge-container">
+                    <div class="gauge">
+                        <div class="gauge-inner">
+                            <span class="days-left"></span>
+                            <small>days left</small>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="read-more">Read More</a>
+                <i class="bi bi-trash text-secondary fs-4 delete-btn ms-2" role="button" title="Delete challenge"></i>
+                
+                
+            </div>
+        </div>
+
+    </template>
+
+
+    <!-- </div>
+    <div id="icon1">
+        <figure>
+            <img src="./public/images/challenge.png">
+            <figcaption>
+                <h1>No challenge yet</h1>
+            </figcaption>
+
+        </figure> 
+        <a href="makeChallenge.html" class="bi bi-plus-circle-fill text-danger fs-4" role="button" title="Marked"></a>
+    </div>
+    <a href="makeChallenge.html" id="icon2">
+        <img src="./public/images/plus.png">
+    </a>
+
+    <div id="navbar">   
+        <div id="navbar-icon">
+            <figure>
+                <img src="./public/images/navbaricon1.png">
+                <figcaption>
+                    <h2>Challenge</h2>
+                </figcaption>
+            </figure>
+        </div>
+        <div id="navbar-icon">
+            <figure>
+                <img src="./public/images/navbaricon3.png">
+                <figcaption>
+                    <h2>Profile</h2>
+                </figcaption>
+            </figure>
+        </div>
+    </div> -->
+
+    <!-- our own navbar goes here -->
+    <!-- <site-navbar></site-navbar> -->
+    
+    <!-- Main content goes here -->
+
+    <!-- our own footer goes here -->
+    <!-- <site-footer></site-footer> -->
+    
+    <!---------------------------------------------->
+    <!-- Your own JavaScript scripts go here      -->
+    <!---------------------------------------------->
+
+    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="/src/challenge.js"></script>
+
+</body>
+
+</html>
