@@ -1,13 +1,14 @@
 import { onAuthReady } from "/src/authentication.js";
 import { db } from "./firebaseConfig.js";
-import { doc, onSnapshot } from "firebase/firestore";
+import { doc } from "firebase/firestore";
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
 import { getDoc, setDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import { onSnapshot, deleteDoc } from "firebase/firestore";
 
 let currentUser = null;   // who is logged in
-let checked = [];      // the hike IDs they've favourited
+let checked = [];      
 
-// Calculate how many days are left
+
 function getDaysLeft(dueDate) {
 
     let today = new Date();
@@ -15,7 +16,7 @@ function getDaysLeft(dueDate) {
     today.setHours(0, 0, 0, 0);
     let difference = due - today;
 
-    // Convert milliseconds into days
+    
     let daysLeft = Math.ceil(
         difference / (1000 * 60 * 60 * 24)
     );
@@ -23,7 +24,7 @@ function getDaysLeft(dueDate) {
     return daysLeft;
 }
 
-// Display date 
+
 function formatDate(date) {
 
     if (!date) {
@@ -36,23 +37,31 @@ function formatDate(date) {
 
 async function displayChallengesDynamically() {
 
-    // reference to the challenges collection
+    
     const challengesRef = collection(db, "challenges");
-
-    // get the template from front-end
     let challengeTemplate = document.getElementById("challengeCardTemplate");
+    const container = document.getElementById("challenges-go-here");
 
-    // read the challenges collection
     const querySnapshot = await getDocs(challengesRef);
 
-    // loop through all challenges
-    querySnapshot.forEach(doc => {
+    if (querySnapshot.empty) {
+        container.innerHTML = "<p>No challenge yet</p>";
+        return; // Stop the function here
+    }
 
-        // create a copy of the template
+   
+    container.innerHTML = "";
+    
+
+    querySnapshot.forEach(docSnap => {
+
+
         let newcard = challengeTemplate.content.cloneNode(true);
+        const cardElement = newcard.querySelector(".card");
+        const challenge = docSnap.data();
 
-        // read this challenge in the loop
-        const challenge = doc.data();
+        
+        
 
         newcard.querySelector(".card-title").textContent =
             challenge.title;
@@ -80,7 +89,7 @@ async function displayChallengesDynamically() {
 
         let gauge = newcard.querySelector(".gauge");
 
-         // Display days remaining
+    
         if (daysLeft > 0) {
             daysLeftElement.textContent = daysLeft;
         }
@@ -94,7 +103,6 @@ async function displayChallengesDynamically() {
 
         let progress = (daysLeft / 30) * 100;
 
-        // Prevent percentage from exceeding 100%
         if (progress > 100) {
             progress = 100;
         }
@@ -106,29 +114,21 @@ async function displayChallengesDynamically() {
         let gaugeColor;
 
         if (daysLeft < 0) {
-
             gaugeColor = "#7e7e7e";
-
         }
         else if (daysLeft <= 3) {
-
             gaugeColor = "#f3372a";
-
         }
         else if (daysLeft <= 7) {
-
             gaugeColor = "#f19408";
-
         }
         else {
-
             gaugeColor = "#4fbd53";
-
         }
 
 
 
-         // Display gauge
+        
         gauge.style.background = `
             conic-gradient(
                 ${gaugeColor} ${progress}%,
@@ -137,13 +137,13 @@ async function displayChallengesDynamically() {
         `;
 
 
-        // link to the individual challenge page
-        newcard.querySelector(".read-more").href =
-            `eachChallenge.html?docID=${doc.id}`;
+        
+        newcard.querySelector(".read-more").href = `eachChallenge.html?docID=${docSnap.id}`;
 
-        setupCheck(newcard, doc.id);
+        setupCheck(cardElement, docSnap.id);
+        setupDelete(cardElement, docSnap.id);
 
-        // attach the template to the front-end
+        
         document.getElementById("challenges-go-here").appendChild(newcard);
 
     });
@@ -189,6 +189,31 @@ async function toggleChecked(check, challengeID) {
         check.classList.replace("bi-check-circle", "bi-check-circle-fill");
     }
 }
+
+
+function setupDelete(cardElement, challengeID) {
+    const deleteBtn = cardElement.querySelector(".delete-btn");
+
+    deleteBtn.addEventListener("click", async function () {
+       
+        try {
+            await deleteDoc(doc(db, "challenges", challengeID));
+
+            if (currentUser) {
+                const userRef = doc(db, "users", currentUser.uid);
+                await setDoc(userRef, { checked: arrayRemove(challengeID) }, { merge: true });
+            }
+
+            cardElement.remove();
+            alert("Challenge removed successfully!");
+            } catch (error) {
+            console.error("Error deleting challenge:", error);
+            alert("Failed to delete challenge.");
+        }
+    });
+}
+
+
 
 // Runs once Firebase knows if someone is logged in
 onAuthReady(async function (user) {

@@ -112,14 +112,24 @@ html {
     max-height: 20%;
 }
 
+.eachCh {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 100px;
+}
+
 /* Challenge card */
 .card {
+    display: flex;
+    justify-content: center;
+
     position: relative;
-    width: 2500px;
+    width: 90%;
     min-height: 120px;
 
     padding: 20px;
-    margin: 20px;
+    margin: 20px auto;
 
     background-color: white;
     border-radius: 15px;

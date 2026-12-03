@@ -9,6 +9,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="./src/styles/style.css">
+    <script type="module" src="/src/components/site-navbar.js"></script>
 
 
     <!-- Web Components for shared navbar and footer layout -->
@@ -17,19 +18,17 @@
 </head>
 
 <body>
+    <site-navbar></site-navbar>
 
     <div id="input-field">
-        <button onclick="history.back()">
-            <img id="back-button" src="./public/images/back.png" alt="Back">
-        </button>
         <form id="challengeForm">
             <h1>What's your challenge?</h1>
             <input type="text" id="challengeTitle" placeholder="Enter your challenge" required>
             <h2>Description</h2>
             <input type="text" id="challengeDescription" placeholder="Enter your challenge" required>
-            <div>
+            <!-- <div>
                 <img id="add-subtask" src="./public/images/addSubtask.png" alt="Add Subtask">
-            </div>
+            </div> -->
 
             <div id="dates">
 
@@ -45,7 +44,7 @@
         </form>
     </div>
 
-    <div id="navbar">
+    <!-- <div id="navbar">
         <div id="navbar-icon">
             <figure>
                 <img src="./public/images/navbaricon1.png">
@@ -62,7 +61,7 @@
                 </figcaption>
             </figure>
         </div>
-    </div>
+    </div> -->
 
     <!-- our own navbar goes here -->
     <!-- <site-navbar></site-navbar> -->

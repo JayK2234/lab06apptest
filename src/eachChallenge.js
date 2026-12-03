@@ -5,55 +5,83 @@ import { onAuthReady } from "./authentication.js";
 import { collection, addDoc, getDocs, serverTimestamp, query, where, orderBy, limit } from "firebase/firestore";
 
 
-// Get the document ID from the URL
 const params = new URLSearchParams(window.location.search);
 const docID = params.get("docID");
+const challengeRef = doc(db, "challenges", docID);
+
+const titleInput = document.getElementById("title");
+const descInput = document.getElementById("description");
+const dueDateInput = document.getElementById("dueDate");
+
+const editBtn = document.getElementById("edit-btn");
+const saveBtn = document.getElementById("save-btn");
+const cancelBtn = document.getElementById("cancel-btn");
+const form = document.getElementById("challenge-form");
+
+
+function setEditMode(isEditing) {
+    titleInput.disabled = !isEditing;
+    descInput.disabled = !isEditing;
+    dueDateInput.disabled = !isEditing;
+
+    editBtn.style.display = isEditing ? "none" : "inline-block";
+    saveBtn.style.display = isEditing ? "inline-block" : "none";
+    cancelBtn.style.display = isEditing ? "inline-block" : "none";
+}
 
 async function displayChallenge() {
-
-    // reference to this challenge
-    const challengeRef = doc(db, "challenges", docID);
-
-    // read the challenge document
     const docSnap = await getDoc(challengeRef);
 
     if (docSnap.exists()) {
-
-        // read this challenge
         const challenge = docSnap.data();
 
-        // populate the challenge information
-        document.getElementById("challenge-title").textContent =
-            challenge.title;
+        document.getElementById("challenge-title").textContent = challenge.title;
+        titleInput.value = challenge.title || "";
+        descInput.value = challenge.description || "";
+        dueDateInput.value = challenge.dueDate || "";
 
-        document.getElementById("startDate").textContent =
-            challenge.startDate;
-
-        document.getElementById("endDate").textContent =
-            challenge.endDate;
-
-        document.getElementById("subtask-title").textContent =
-            challenge.subtask_title;
-
-        document.getElementById("subtask-description").textContent =
-            challenge.subtask_description;
-
-        document.getElementById("subtask-dueDate").textContent =
-            challenge.subtask_dueDate;
-
-        document.getElementById("ownerName").textContent =
-            challenge.ownerName;
-
+        document.getElementById("ownerName").textContent = challenge.ownerName || "";
         document.getElementById("last-updated").textContent =
-            challenge.last_updated?.toDate().toLocaleString() || "";
-
+        challenge.last_updated?.toDate().toLocaleString() || "";
     } else {
         console.log("No such challenge!");
     }
-
 }
 
-// Runs once Firebase knows if someone is logged in
+editBtn.addEventListener("click", () => {
+    setEditMode(true);
+});
+
+// Revert changes when "Cancel" is clicked
+cancelBtn.addEventListener("click", () => {
+    setEditMode(false);
+    displayChallenge(); // Reload original values from Firestore
+});
+
+// Save updated values to Firestore
+form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // Prevent page reload
+
+    try {
+        await updateDoc(challengeRef, {
+        title: titleInput.value,
+        description: descInput.value,
+        dueDate: dueDateInput.value,
+        last_updated: serverTimestamp(),
+        });
+
+        setEditMode(false);
+        displayChallenge(); // Refresh the page data (including the new Last Updated timestamp)
+        alert("Challenge updated successfully!");
+    } catch (error) {
+        console.error("Error updating challenge:", error);
+        alert("Failed to update challenge.");
+    }
+});
+
+
+
+
 onAuthReady(async function (user) {
 
     if (!user) {

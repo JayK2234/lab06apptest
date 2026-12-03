@@ -2,12 +2,13 @@
 <html lang="en">
 
 <head>
-    <title>My BCIT Project</title>
+    <title>Each Challenge section</title>
     <meta name="comp1800 template" content="My 1800 App">
 
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="/src/components/site-navbar.js"></script>
 
     <!-- Web Components for shared navbar and footer layout -->
     <!-- <script type="module" src="/src/components/site-navbar.js"></script> -->
@@ -15,35 +16,41 @@
 </head>
 
 <body>
+    <site-navbar></site-navbar>
 
-    <button onclick="history.back()">Go Back</button>
+    <!-- <button onclick="history.back()">Go Back</button> -->
 
 
-    <div class="container">
+    <div class="eachCh">
+        <h1 id="challenge-title"></h1>
+        <h2>Challenge Information</h2>
 
-    <h1 id="challenge-title"></h1>
+        <form id="challenge-form">
+            <p>
+            <label for="title">Title:</label>
+            <input type="text" id="title" disabled />
+            </p>
 
-    <h2>Challenge Information</h2>
+            <p>
+            <label for="description">Description:</label><br />
+            <textarea id="description" rows="4" cols="40" disabled></textarea>
+            </p>
 
-    <p>Start Date: <span id="startDate"></span></p>
+            <p>
+            <label for="dueDate">Due Date:</label>
+            <input type="date" id="dueDate" disabled />
+            </p>
 
-    <p>End Date: <span id="endDate"></span></p>
+            <!-- Action Buttons -->
+            <button type="button" id="edit-btn">Edit</button>
+            <button type="submit" id="save-btn" style="display: none;">Save</button>
+            <button type="button" id="cancel-btn" style="display: none;">Cancel</button>
+        </form>
 
-    <h2>Subtask Information</h2>
-
-    <p>Title: <span id="subtask-title"></span></p>
-
-    <p>Description: <span id="subtask-description"></span></p>
-
-    <p>Due Date: <span id="subtask-dueDate"></span></p>
-
-    <h2>Other Information</h2>
-
-    <p>Owner: <span id="ownerName"></span></p>
-
-    <p>Last Updated: <span id="last-updated"></span></p>
-
-</div>
+        <h2>Other Information</h2>
+        <p>Owner: <span id="ownerName"></span></p>
+        <p>Last Updated: <span id="last-updated"></span></p>
+    </div>
 
     <script type="module" src="/src/app.js"></script>
     <script type="module" src="/src/eachChallenge.js"></script>

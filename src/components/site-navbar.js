@@ -12,32 +12,34 @@ class SiteNavbar extends HTMLElement {
     }
 
     renderNavbar() {
-    this.innerHTML = `
-        <nav class="navbar navbar-expand-lg bg-primary fixed-top" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="/challenge.html">
-                    <img alt="Image" src="https://dummyimage.com/40x40">
-                    ChallengeAssistance
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <p class="owner-name"></p>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        this.innerHTML = `
+            <nav class="navbar navbar-expand-lg fixed-top" style="background-color: #fd7e14;" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="/challenge.html">
+                        <img alt="Image" src="/images/challengeIcon.png" width=50px>
+                        ChallengeAssistance
+                    </a>
+                    
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                    <div class="d-flex align-items-center gap-2 ms-lg-2" id="rightControls">
-                        
-                        <div id="authControls" class="auth-controls d-flex align-items-center gap-2 my-2 my-lg-0">
-                        
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="navbar-text text-white">Account: <span class="owner-name fw-bold"></span></span>
+                            <div id="authControls" class="auth-controls d-flex align-items-center gap-2 my-2 my-lg-0"></div>
+                        </div>
+
+                        <div class="navbar-nav ms-auto d-flex align-items-center gap-3">
+                            <a class="btn btn-outline-light" href="/makeChallenge.html">Add Challenge</a>
+                            <a class="btn btn-outline-light" href="/profile.html">Profile</a>
                         </div>
                     </div>
-
                 </div>
-            </div>
-        </nav>
-    `;
-}
+            </nav>
+        `;
+    }
     renderAuthControls() {
         const authControls = this.querySelector('#authControls'); // Find #authControls inside this navbar
         const ownerName = this.querySelector('.owner-name');

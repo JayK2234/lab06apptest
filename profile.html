@@ -8,6 +8,10 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./src/styles/style.css">
+
+    <!-- Web Components for shared navbar and footer layout -->
+    <script type="module" src="/src/components/site-navbar.js"></script>
 
     <!-- Web Components for shared navbar and footer layout -->
     <!-- <script type="module" src="/src/components/site-navbar.js"></script> -->
@@ -15,10 +19,24 @@
 </head>
 
 <body>
+    <site-navbar></site-navbar>
     <!------------------------------>
     <!-- Your HTML Layout go here -->
     <!------------------------------>
+    <main class="container my-4">
+        <h2>Completed Challenges</h2>
+        <!-- Container where cards will be injected -->
+        <div id="challenges-go-here" class="row"></div>
+    </main>
 
+
+
+    <template id="challengeCardTemplate">
+        <div class="card">
+            <h5 class="card-title"></h5>
+            <a class="read-more" href="#">Read More</a>
+        </div>
+    </template>
     <!-- our own navbar goes here -->
     <!-- <site-navbar></site-navbar> -->
     
@@ -32,6 +50,7 @@
     <!---------------------------------------------->
 
     <script type="module" src="/src/app.js"></script>
+    <script type="module" src="/src/profile.js"></script>
 
 </body>
 
