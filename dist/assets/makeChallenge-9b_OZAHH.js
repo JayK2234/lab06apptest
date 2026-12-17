@@ -1,0 +1,3 @@
+import{o as l,m as o,c,a as r,i}from"./app-BBIkrMWq.js";import"./site-navbar-B-tAI2KE.js";let t=null;l(function(e){if(!e){location.href="index.html";return}t=e});async function d(e){e.preventDefault();const a={title:document.getElementById("challengeTitle").value,description:document.getElementById("challengeDescription").value,dueDate:document.getElementById("dueDate").value,status:"ongoing",owner:t.uid,ownerName:t.displayName||t.email,last_updated:i()};try{await o(c(r,"challenges"),a),location.href="challenge.html"}catch(n){alert(`Error saving challenge:
+${n.code||""}
+${n.message||n}`)}}document.getElementById("challengeForm").addEventListener("submit",d);
